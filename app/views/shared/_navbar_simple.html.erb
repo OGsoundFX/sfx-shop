@@ -60,10 +60,14 @@
             <%= link_to cart_path, class: "dropdown-item" do %>
               <%= render "shared/cart/navbar_menu_cart", id: "navbar-menu-cart-desktop" %>
             <% end %>
+            <%= link_to "EULA", eula_path, class: "dropdown-item" %>
             <%= link_to "Log out", destroy_user_session_path, method: :delete, class: "dropdown-item log-out" %>
           </div>
         </li>
       <% else %>
+        <li class="nav-item dropdown">
+          <%= link_to "EULA", eula_path, class: "btn btn-secondary ms-3" %>
+        </li>
         <li class="nav-item dropdown">
           <%= link_to "Login", new_user_session_path, class: "btn btn-secondary ms-3" %>
         </li>

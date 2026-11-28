@@ -55,7 +55,7 @@ class SfxPack < ApplicationRecord
     with: /\Ahttps?:\/\/[\w\-.]+(\.[a-z]{2,})(\/[\w\-\.~:\/\?\#\[\]@!\$&'\(\)\*\+,;=]*)?\z/i,
     message: 'must be a valid URL'
   }
-  validates :sample_rate, inclusion: { in: [44100, 48000, 96000]}
+  validates :sample_rate, inclusion: { in: [44100, 48000, 96000, 192000]}
   validates :bit_depth, inclusion: { in: [16, 24, 32]}
   validates :accept_conditions, acceptance: true
   validates :announcement, inclusion: { in: [nil, 'NEW !!!', 'UPGRADE', 'POPULAR'], message: "%{value} is not included in the list ['NEW !!!', 'UPGRADE', 'POPULAR']" }
