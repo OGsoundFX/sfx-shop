@@ -9,12 +9,12 @@
   <div class="d-flex">
     <div id="preview-display">
       <% if @pack.link.include? "soundcloud" %>
-        <% embed_link = "https://w.soundcloud.com/player/?url=#{@pack.link}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=false&visual=true" %>
-        <iframe width="640" height="360" scrolling="no" frameborder="no" allow="autoplay" src="<%= embed_link %>"></iframe>
+        <% embed_link = "https://w.soundcloud.com/player/?url=#{ERB::Util.url_encode(@pack.link)}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=false&visual=true" %>
+        <iframe width="640" height="360" scrolling="no" frameborder="no" allow="autoplay" data-src="<%= embed_link %>" title="SoundCloud player"></iframe>
       <% else %>
         <% cut_link = @pack.youtube_video_id %>
         <% embed_link = "https://www.youtube.com/embed/#{cut_link}" %>
-        <iframe width="640" height="360" src="<%= embed_link %>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe width="640" height="360" data-src="<%= embed_link %>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube video"></iframe>
       <% end %>
     </div>
   </div>
@@ -77,6 +77,15 @@
     // Show the current tab, and add an "active" class to the button that opened the tab
     document.getElementById(cityName).style.display = "block";
     evt.currentTarget.className += " active";
+
+    // Load the preview only after its tab is visible; Safari can fail to paint hidden iframes.
+    if (cityName === "preview") {
+      var previewFrame = document.querySelector("#preview iframe[data-src]");
+      if (previewFrame) {
+        previewFrame.src = previewFrame.dataset.src;
+        previewFrame.removeAttribute("data-src");
+      }
+    }
   }
 
   // Get the element with id="defaultOpen" and click on it
