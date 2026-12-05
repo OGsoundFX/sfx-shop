@@ -103,6 +103,7 @@ class AdministratorController < ApplicationController
       all: @packs.count,
       live: @packs.live.count,
       submitted: @packs.submitted.count,
+      standby: @packs.standby.count,
       declined: @packs.declined.count,
       drafts: @packs.draft.count,
       removed: @packs.removed.count
@@ -149,6 +150,12 @@ class AdministratorController < ApplicationController
     @pack = SfxPack.find(params[:id])
     @pack.live!
     PackPublishedMailer.approved(@pack).deliver_later
+    redirect_to pack_submissions_path
+  end
+
+  def pack_standby
+    @pack = SfxPack.find(params[:id])
+    @pack.standby!
     redirect_to pack_submissions_path
   end
 

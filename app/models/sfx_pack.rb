@@ -30,7 +30,7 @@ class SfxPack < ApplicationRecord
   enum asset_type: { sfx: 0, music: 1}
 
   # enum for status
-  enum status: { draft: 0, submitted: 1, live: 2, declined:3, removed: 4 }
+  enum status: { draft: 0, submitted: 1, live: 2, declined:3, removed: 4, standby: 5, archived: 6}
 
   # enum for currencies
   enum currency: { eur: 0, usd: 1}
