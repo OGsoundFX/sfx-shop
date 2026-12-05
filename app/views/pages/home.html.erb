@@ -68,9 +68,13 @@
               <%= render 'shared/pack_filters' %>
 
               <hr id="search-hr">
-              <%= paginate @sfx_packs %>
+              <div class="pack-builder-pagination">
+                <%= paginate @sfx_packs %>
+              </div>
               <%= render 'shared/pack_card' %>
-              <%= paginate @sfx_packs %>
+              <div class="pack-builder-pagination">
+                <%= paginate @sfx_packs %>
+              </div>
             </div>
 
           </div>
