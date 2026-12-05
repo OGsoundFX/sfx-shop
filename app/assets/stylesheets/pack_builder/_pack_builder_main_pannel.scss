@@ -406,20 +406,24 @@
   width: 100%;
 }
 
-.sound-catalog .pack-builder-pagination {
+.pack-builder-pagination {
   align-self: stretch;
 }
 
-.sound-catalog .pack-builder-pagination .pagination {
+.pack-builder-pagination .pagination {
   margin: 4px 0;
   display: flex;
   width: 100%;
   justify-content: center;
   align-items: center;
   font-size: 12px;
+  padding: 0;
+  list-style: none;
+  gap: 2px;
 }
 
-.sound-catalog .pack-builder-pagination .pagination > span {
+.pack-builder-pagination .pagination > span,
+.pack-builder-pagination .pagination > li {
   display: inline-flex;
   min-width: 30px;
   height: 30px;
@@ -429,11 +433,15 @@
   color: #969ba3;
 }
 
-.sound-catalog .pack-builder-pagination .count-customize {
+.pack-builder-pagination .count-customize {
   margin-top: 0;
 }
 
-.sound-catalog .pack-builder-pagination .pagination a {
+.pack-builder-pagination .dash {
+  margin: 0 4px;
+}
+
+.pack-builder-pagination .pagination a {
   display: inline-flex;
   min-width: 30px;
   height: 30px;
@@ -447,26 +455,27 @@
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-.sound-catalog .pack-builder-pagination .pagination a:hover,
-.sound-catalog .pack-builder-pagination .pagination a:focus-visible {
+.pack-builder-pagination .pagination a:hover,
+.pack-builder-pagination .pagination a:focus-visible {
   background-color: #30343b;
   color: #fff;
 }
 
-.sound-catalog .pack-builder-pagination .pagination > span.current {
+.pack-builder-pagination .pagination > span.current {
   background-color: var(--blue-1);
   color: #fff;
   font-weight: 600;
 }
 
-.sound-catalog .pack-builder-pagination .pagination > span.gap {
+.pack-builder-pagination .pagination > span.gap {
   min-width: 18px;
 }
 
-.sound-catalog .pack-builder-pagination .pagination > span.first,
-.sound-catalog .pack-builder-pagination .pagination > span.prev,
-.sound-catalog .pack-builder-pagination .pagination > span.next,
-.sound-catalog .pack-builder-pagination .pagination > span.last {
+.pack-builder-pagination .pagination > span.first,
+.pack-builder-pagination .pagination > span.prev,
+.pack-builder-pagination .pagination > span.next,
+.pack-builder-pagination .pagination > span.last,
+.pack-builder-pagination .pagination > span[disabled] {
   color: #636a74;
 }
 

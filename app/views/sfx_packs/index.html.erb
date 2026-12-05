@@ -73,9 +73,13 @@
               No results for <%= @search.present? ? @search : params[:dropdown] %>
             </div>
           <% else %>
-            <%= paginate @sfx_packs %>
+            <div class="pack-builder-pagination">
+              <%= paginate @sfx_packs %>
+            </div>
             <%= render 'shared/pack_card' %>
-            <%= paginate @sfx_packs %>
+            <div class="pack-builder-pagination">
+              <%= paginate @sfx_packs %>
+            </div>
           <% end %>
         </div>
       </div>
