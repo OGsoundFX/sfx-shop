@@ -162,7 +162,8 @@
                 <%= form.input :title, placeholder: :title, class: "create-template-form-input", wrapper_html: { style: "width: 48%" }, style: "margin-right: 8px" %>
                 <%= form.input :categories, placeholder: :categories, class: "create-template-form-input", collection: categories, wrapper_html: { style: "width: 48%" } %>
               </div>
-              <%= form.submit "Create Collection Template", class: "btn btn-primary w-100" %>
+                <%= form.input :image, as: :file, class: "create-template-form-input" %>
+              <%= form.submit "Create Collection Template", class: "btn btn-admin-active w-100 mt-3" %>
             <% end %>
           </div>
         <% end %>
