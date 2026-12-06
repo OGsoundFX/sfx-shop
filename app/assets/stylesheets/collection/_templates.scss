@@ -2,6 +2,138 @@
   display: none;
 }
 
+.templates-page {
+  min-height: 100vh;
+  color: $whitesmoke;
+}
+
+.templates-hero {
+  min-height: 280px;
+  padding: 48px 20px 36px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(110deg, rgba(20, 22, 24, 0.88), rgba(20, 22, 24, 0.42)),
+    url("https://bamsfx-general-content.s3.eu-central-1.amazonaws.com/forest-931706_1920.jpg") center / cover no-repeat;
+  color: white;
+  text-align: center;
+
+  h1,
+  p,
+  button {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    margin: 0 16px 8px;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.1rem;
+  }
+}
+
+.templates-learn-more-button {
+  margin-top: 20px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 4px;
+  background-color: $new-green;
+  color: white;
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: darken($new-green, 8%);
+  }
+}
+
+.templates-page .template-display-desktop {
+  margin: 0;
+}
+
+.templates-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px clamp(16px, 3vw, 48px) 48px;
+}
+
+.templates-intro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border: 1px solid #414448;
+  border-radius: 8px;
+  background-color: $dark-card-background;
+
+  h2 {
+    margin: 0 0 4px;
+    color: white;
+    font-size: 1.35rem;
+  }
+
+  p {
+    margin: 0;
+    color: #b7b9bc;
+  }
+}
+
+.templates-intro__icon {
+  display: grid;
+  flex: 0 0 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: rgba($new-green, 0.14);
+  color: $new-green;
+  font-size: 1.25rem;
+}
+
+.templates-page {
+  .pack_specifics {
+    overflow: hidden;
+    border-color: #414448;
+    background-color: $dark-card-background;
+    color: $whitesmoke;
+  }
+
+  .card-title {
+    color: white;
+  }
+
+  .card-text.text-muted {
+    color: #b7b9bc !important;
+  }
+
+  .card-body-pack-price {
+    border-color: #414448 !important;
+  }
+
+  .add-to-cart-hover,
+  .bg-color-pink {
+    background-color: $new-green;
+    border-color: $new-green;
+  }
+
+  .learn-more-modal-content {
+    border: 1px solid #414448;
+    border-radius: 8px;
+    background-color: $dark-card-background;
+    color: $whitesmoke;
+  }
+
+  .learn-more-close:hover,
+  .learn-more-close:focus {
+    color: white;
+  }
+}
+
 .pack-builder-layout {
   display: flex;
   align-items: flex-start;
@@ -200,6 +332,55 @@
 }
 
 @media (max-width: 768px) {
+  .templates-hero {
+    min-height: 240px;
+    padding: 40px 16px 28px;
+
+    h1 {
+      font-size: 1.7rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+
+  .templates-page .template-display-desktop {
+    margin: 0 8px;
+  }
+
+  .templates-content {
+    padding: 20px 8px 40px;
+  }
+
+  .templates-intro {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px;
+
+    h2 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+
+  .templates-intro__icon {
+    flex-basis: 40px;
+    height: 40px;
+  }
+
+  .templates-page .learn-more-modal-content {
+    width: calc(100% - 32px);
+  }
+
+  .templates-page #collection-image {
+    width: 100%;
+  }
+
   .collection-title-banner {
     display: block !important;
   }
