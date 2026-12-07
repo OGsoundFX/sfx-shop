@@ -294,7 +294,24 @@ class CollectionsController < ApplicationController
 
   def add_template_to_cart
     convert_template_to_collection(params[:template_id])
-    redirect_to cart_path
+    if params[:source] == 'template'
+      redirect_to collection_template_path(params[:template_id])
+    else
+      redirect_to cart_path
+    end
+  end
+
+  def remove_template_from_cart
+    collection = Collection.where(user_id: current_user.id, purchased: false).last
+    tracks = TemplateCollection.find(params[:template_id])&.tracks
+    collection.tracks -= tracks
+    collection.total_points = points(collection.tracks)
+    collection.price_cents = collection_categories(collection.total_points)
+    collection.save
+    if collection.tracks.empty?
+      collection.destroy
+    end
+    redirect_to collection_template_path(params[:template_id])
   end
 
   private

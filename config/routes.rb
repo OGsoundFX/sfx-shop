@@ -57,6 +57,7 @@ Rails.application.routes.draw do
 
   # user add template to cart and convert into collection
   get "add_template_to_cart", to: "collections#add_template_to_cart"
+  get "remove_template_from_cart", to: "collections#remove_template_from_cart"
 
   # collection / pack-builder
   get 'collections/create'

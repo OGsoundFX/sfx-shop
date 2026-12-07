@@ -17,7 +17,11 @@
     </div>
     <div class="template-catalog-actions">
       <%= link_to 'Browse more tracks', pack_builder_path, class: 'template-browse-tracks' %>
-      <%= link_to 'Add all tracks', add_template_to_cart_path(template_id: @template_collection.id), id: 'btn-cart-show', class: 'template-add-to-cart' %>
+      <% if user_signed_in? && current_user.collections&.where(purchased: false)&.last&.tracks&.intersect?(@template_collection.tracks) %>
+        <%= link_to 'Remove all tracks', remove_template_from_cart_path(template_id: @template_collection.id), id: 'btn-cart-show', class: 'template-add-to-cart', data: { turbo_prefetch: false } %>
+      <% else %>
+        <%= link_to 'Add all tracks', add_template_to_cart_path(template_id: @template_collection.id, source: 'template'), id: 'btn-cart-show', class: 'template-add-to-cart', data: { turbo_prefetch: false } %>
+      <% end %>
     </div>
   </div>
   <div class="navbar" >

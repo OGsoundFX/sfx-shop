@@ -38,7 +38,7 @@
           </div>
         </div>
         <div id="add-button">
-          <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: @template_collection.id), id: 'btn-cart-show' %>
+          <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: @template_collection.id), id: 'btn-cart-show', data: { turbo_prefetch: false } %>
         </div>
       </div>
       <div id="" data-controller="filters">
