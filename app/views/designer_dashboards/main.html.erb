@@ -39,7 +39,7 @@
           <hr style="margin-top: 0">
           <div class="designer-dashboard__info-grid"><span>Email:</span><em><span class="info-color"><%= @designer.user.email %></span></em></div>
         </div>
-        <div class="d-none" data-update-info-target="form">
+        <div class="<%= 'd-none' unless @designer&.errors&.messages[:artist_name]&.present? %>" data-update-info-target="form">
           <%= simple_form_for @designer, url: update_designer_info_path(@designer), method: :post do |f| %>
             <%= f.input :artist_name, label: "Artist Name", placeholder: @designer.artist_name ? @designer.artist_name : "Enter your artist name" %>
             <%= f.input :location, label: "Location", placeholder: @designer.location ? @designer.location : "Enter your location" %>
@@ -66,7 +66,7 @@
             <p>Tell the World about yourself</p>
           <% end %>
         </div>
-        <div class="d-none" data-update-info-target="form">
+        <div class="<%= 'd-none' unless @designer&.errors&.messages[:bio]&.present? %>" data-update-info-target="form">
           <%= simple_form_for @designer, url: update_designer_bio_path(@designer), method: :post do |f| %>
             <%= f.input :bio, as: :text, label: "Your Bio", placeholder: @designer.bio ? @designer.bio : "Tell the World about yourself" %>
             <%= f.submit "Submit", class: "btn designer-dashboard__btn-form w-100 mt-3" %>
