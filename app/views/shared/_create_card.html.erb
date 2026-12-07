@@ -1,7 +1,7 @@
 <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
   <div class="pack_specifics">
     <div id="wrapper">
-      <%= link_to list_path do %>
+      <%= link_to pack_builder_path do %>
         <div class="pack_pic_wrapper"><%= image_tag "https://res.cloudinary.com/dk9a86uhu/image/upload/v1758807239/sfx_shop/Misc/plus_transp_aligyu.png", class: 'pack_pic pack_pic_template' %></div>
       <% end %>
     </div>
@@ -43,10 +43,7 @@
           <%= link_to 'Continue building', pack_builder_path, class: "btn btn-teal btn-sm text-white add-to-cart-hover bg-color-pink", style: "margin-left: 8px"  %>
         <% else %>
           <div class="d-flex align-items-end">
-            <strong class="fw-semibold mb-0" style="font-size: 1.4rem"><%= humanized_money(5 * conversion_rate, symbol: session[:currency]) %></strong>
-            <% if "$" != session[:currency] %>
-              <em style="font-size: 0.8rem; margin-bottom: 4px; margin-left: 4px">(<%= humanized_money(5, symbol: "$") %>)</em>
-            <% end %>
+            <strong class="fw-semibold mb-0" style="font-size: 1.4rem"><%= humanized_money(5, symbol: session[:currency]) %></strong>
           </div>
           <%= link_to 'Start building', pack_builder_path, class: "btn btn-teal btn-sm text-white add-to-cart-hover bg-color-pink", style: "margin-left: 8px"  %>
         <% end %>
