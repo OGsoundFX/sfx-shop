@@ -14,6 +14,13 @@
             <%= image_tag asset_path("New_orange_transp_small.png"), style: "position: absolute; height: 32px; top:-14px; left: -14px; transform: rotate(-60deg)" %>
         </div>
       <% end %>
+      <%= link_to collection_templates_path do %>
+        <div style="position: relative;" class="left-pannel-dark-icon <%= request.path == '/collection_templates' ? 'dark-pannel-active' :  'dark-pannel-links' %>">
+          <i class="fas fa-forward"></i>
+          <p style="margin-left: -3px; font-size: 0.6rem;">BUILDER STARTERS</p>
+          <%= image_tag asset_path("New_orange_transp_small.png"), style: "position: absolute; height: 32px; top:-14px; left: -14px; transform: rotate(-60deg)" %>
+        </div>
+      <% end %>
       <%= link_to list_path do %>
         <div class="left-pannel-dark-icon <%= request.path == '/list' ? 'dark-pannel-active' :  'dark-pannel-links' %>">
           <i class="fas fa-volume-up"></i>
