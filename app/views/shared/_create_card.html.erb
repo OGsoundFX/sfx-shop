@@ -7,12 +7,10 @@
     </div>
     <div>
       <div class="border-top card-body-pack-info">
-        <div class="d-flex justify-content-center">
-          <div class="tooltip-title">
+
             <% if custom_collection %>                
               <% if custom_collection.title.present? %>
                 <h5 class="card-title fw-bold mb-1 truncate-title"><%= custom_collection.title %></h5>
-                <span class="tooltiptext-title"><%= custom_collection.title %></span>
               <% else %>
                 <h5 class="card-title fw-bold mb-1 truncate-title">Give a name to your pack</h5>
               <% end %>
@@ -20,8 +18,7 @@
               <h5 class="card-title fw-bold mb-1 truncate-title">Build from scratch</h5>
               <p class="card-text text-muted" style="font-size: 0.9rem">Pick your sound effects!</p>
             <% end %>
-          </div>
-        </div>
+
         <% if custom_collection %>
           <% custom_collection =  Collection.where(user: current_user).where(purchased: false).last %>
           <% size = (custom_collection.tracks.sum { |track| SingleTrack.find(track).size } / 1000_000) > 1000 ? "#{((custom_collection.tracks.sum { |track| SingleTrack.find(track).size } / 1000_000) / 1000.to_f).ceil(1)} GB" : "#{(custom_collection.tracks.sum { |track| SingleTrack.find(track).size } / 1000_000)} MB" %>
