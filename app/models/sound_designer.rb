@@ -8,7 +8,7 @@ class SoundDesigner < ApplicationRecord
   has_many :single_tracks, dependent: :destroy
   has_many :sold_items
 
-  validates :artist_name, presence: true
+  validates :artist_name, presence: true, length: { minimum: 2, maximum: 20 }
   validates :photo, attached: true, content_type: ['image/png', 'image/jpeg']
   validates :bio, presence: true, length: { minimum: 20, maximum: 200 }
 
