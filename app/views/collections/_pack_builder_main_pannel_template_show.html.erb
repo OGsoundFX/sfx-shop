@@ -1,0 +1,163 @@
+<% pack = SfxPack.find(100) %>
+<% if pack.currency_symbol != session[:currency] %>
+  <% conversion_rate = CurrencyRate.where("base = ? AND target = ?", pack.currency.upcase, "EUR").order(created_at: :desc).first.rate.to_f %>
+<% else %>
+  <% conversion_rate = 1 %>
+<% end %>
+<div class="sound-catalog" >
+  <div class="template-search-and-filters" >
+    <div class="template-catalog-heading" >
+      <div class="template-catalog-title" >
+        <% if @template_collection.image.attached? %>
+          <div class="template-artwork"><%= image_tag @template_collection.image, width: 56, height: 56 %></div>
+        <% end %>
+        <div id="template-title" ><%= @template_collection.title %></div>
+      </div>
+      <div class="template-sound-count" ><%= @total_sounds %> sounds</div>
+    </div>
+    <div class="template-catalog-actions">
+      <%= link_to 'Browse more tracks', pack_builder_path, class: 'template-browse-tracks' %>
+      <% if user_signed_in? && current_user.collections&.where(purchased: false)&.last&.tracks&.intersect?(@template_collection.tracks) %>
+        <%= link_to 'Remove all tracks', remove_template_from_cart_path(template_id: @template_collection.id), id: 'btn-cart-show', class: 'template-add-to-cart', data: { turbo_prefetch: false } %>
+      <% else %>
+        <%= link_to 'Add all tracks', add_template_to_cart_path(template_id: @template_collection.id, source: 'template'), id: 'btn-cart-show', class: 'template-add-to-cart', data: { turbo_prefetch: false } %>
+      <% end %>
+    </div>
+  </div>
+  <div class="navbar" >
+    <div class="results" ><%= @total_sounds %> RESULTS</div>
+    <div class="waveform-column" >PREVIEW</div>
+    <div class="tempo-column" >INFO</div>
+    <div class="key-column" >POINTS</div>
+    <div class="price-column" >PRICE</div>
+    <div class="sort" >
+      <div class="text-wrapper-3" ></div>
+      <div class="chevron-down" >
+      </div>
+    </div>
+  </div>
+  <div class="scrollable-results" >
+    <% @sfx_tracks.each do |track| %>
+      <div class="sound" >
+        <div class="playing-indicator" ></div>
+        <div class="sound-identity" >
+          <span class="icon-adjust-pack-builder"><%= sanitize @icons[track.category.to_sym] %></span>
+          <div class="sound-details" >
+            <div class="sound-title" ><%= track.title %></div>
+            <span class="sound-source" ><%= track.category.capitalize %> · <%= track.loop? ? 'loop' : 'no-loop' %></span>
+          </div>
+        </div>
+
+        <div class="d-flex wave-section-pack-builder justify-content-between elements-position">
+          <% if controller_name == 'carts' && action_name == 'cart'%>
+            <div class="wave collection-wave wave-cart" id="id<%= "#{track.id}" %>" data-link="<%= track.preview_link %>">
+              <div id="loading_flag<%= "#{track.id}" %>" class="loading-countdown"></div>
+            </div>
+          <% else %>
+            <div class="wave collection-wave wave-index-pack-builder" id="id<%= track.id %>" data-link="<%= track.preview_link %>">
+              <div id="loading_flag<%= "#{track.id}" %>" class="loading-countdown"></div>
+            </div>
+          <% end %>
+          <span class="info-font-pack-builder" id="trackDurationid<%= "#{track.id}" %>"></span>
+          <i class="fas fa-play-circle play-icon-margin-pack-builder cursor" id="playid<%= "#{track.id}"%>"></i>
+          <i class="fas fa-pause-circle pad-top-cart play-icon-margin cursor" id="stopid<%= "#{track.id}" %>" style="display: none"></i>
+          <button
+            type="button"
+            class="pack-builder-catalog-preview-button"
+            data-pack-builder-catalog-preview
+            data-preview-url="<%= track.preview_link %>"
+            data-waveform-id="pack-builder-catalog-preview-<%= track.id %>"
+            aria-label="Play preview for <%= track.title %>"
+            <%= "disabled" unless track.preview_link.present? %>>
+            <i class="fas fa-play-circle" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="pack-builder-catalog-preview-<%= track.id %>" class="pack-builder-catalog-preview-waveform" aria-hidden="true"></div>
+
+        <div class="tempo" ><span class="info-icon-template-pack-builder template-max-width-icon" id="trackInfoBtn" data-trackId="<%= track.id %>"><i class="fas fa-info-circle"></i></span></div>
+        <div class="key" ><%= track.points %></div>
+        <div class="price" >
+          <% if humanized_money(track.price * conversion_rate, symbol: session[:currency]).include?(".") %>
+            <%= humanized_money(track.price * conversion_rate, symbol: session[:currency]) %>
+          <% else %>
+            <%= humanized_money(track.price * conversion_rate, symbol: session[:currency]) %>.00
+          <% end %>
+        </div>
+        <%= render 'add_button_pack_builder', track: track, collection: @collection %>
+      </div>
+
+      <div id="trackInfo" class="pack-builder-track-info-modal" data-modalTrackId="<%= track.id %>">
+        <div id="trackContentInfo" class="pack-builder-track-info-content" data-modalTrackContentId="<%= track.id %>">
+          <div class="pack-builder-track-info-header">
+            <h2 class="pack-builder-track-info-heading">Sound details</h2>
+            <button type="button" class="pack-builder-track-info-close" aria-label="Close" data-modalTrackCloseId="<%= track.id %>">&times;</button>
+          </div>
+          <div class="pack-builder-track-info-details">
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Points</span>
+              <span class="pack-builder-track-info-value"><%= track.points %></span>
+            </div>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Title</span>
+              <span class="pack-builder-track-info-value"><%= track.title %></span>
+            </div>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Loop</span>
+              <span class="pack-builder-track-info-value">
+                <%= track.loop ? "Yes" : "No" %>
+                <% if track.loop %>
+                  <i class="fas fa-repeat pack-builder-track-info-loop-icon" aria-hidden="true"></i>
+                <% end %>
+              </span>
+            </div>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Category</span>
+              <span class="pack-builder-track-info-value"><%= track.category.capitalize %></span>
+            </div>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Size</span>
+              <span class="pack-builder-track-info-value"><%= track.size.to_i > 1_000_000 ? "#{track.size.to_i / 1_000_000} MB" : "#{track.size.to_i / 1_000} KB" %></span>
+            </div>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Duration</span>
+              <span class="pack-builder-track-info-value" id="trackDurationModalid<%= track.id %>"></span>
+            </div>
+            <% if !track.sfx_pack_id.nil? %>
+              <div class="pack-builder-track-info-row">
+                <span class="pack-builder-track-info-label">Sound Effect Pack</span>
+                <span class="pack-builder-track-info-value"><%= SfxPack.find(track.sfx_pack_id).title %></span>
+              </div>
+            <% end %>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Bitrate</span>
+              <span class="pack-builder-track-info-value"><%= track.bitrate %> bits</span>
+            </div>
+            <div class="pack-builder-track-info-row">
+              <span class="pack-builder-track-info-label">Sample rate</span>
+              <span class="pack-builder-track-info-value"><%= (track.sample_rate.to_i / 1_000) %> kHz</span>
+            </div>
+          </div>
+          <% if track.tags.any? %>
+            <div class="pack-builder-track-info-tags">
+              <% track.tags.first(8).each do |tag| %>
+                <span class="pack-builder-track-info-tag"><%= tag %></span>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <div class="pack-builder-pagination">
+      <%= paginate @sfx_tracks %>
+    </div>
+  </div>
+  <div class="results-footer" >
+    <p class="text-wrapper" >
+      <% if @total_sounds.zero? %>
+        Showing 0 of 0
+      <% else %>
+        Showing <%= @sfx_tracks.offset_value + 1 %>-<%= @sfx_tracks.offset_value + @sfx_tracks.length %> of <%= @total_sounds %> · Go to next page to explore more
+      <% end %>
+    </p>
+  </div>
+</div>

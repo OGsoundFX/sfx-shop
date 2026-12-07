@@ -57,6 +57,11 @@ class CollectionsController < ApplicationController
     collection = user.collections.where(purchased: false).find(params[:collection_id])
     track = SingleTrack.find(params[:track_id])
     collection_track_ids = (collection.tracks || []).map(&:to_i) - [track.id]
+    if collection_track_ids.empty? && user.cart&.items.empty? && user.cart&.sinlge_tracks.empty?
+      collection.destroy
+      user.cart.destroy
+      redirect_to pack_builder_path and return
+    end
     update_builder_collection(collection, collection_track_ids, track)
   end
 
@@ -261,16 +266,60 @@ class CollectionsController < ApplicationController
     @icons = CategoryIcons.all
   end
 
+  # def templates_show
+  #   @icons = CategoryIcons.all
+  #   @template_collection = TemplateCollection.find(params[:id])
+  #   @collection = Collection.where("user_id = #{current_user.id} and purchased = false").last if current_user
+  #   @tracks = SingleTrack.where(id: @template_collection.tracks).reorder(created_at: :desc).page params[:page]
+  # end
+
   def templates_show
-    @icons = CategoryIcons.all
     @template_collection = TemplateCollection.find(params[:id])
-    @collection = Collection.where("user_id = #{current_user.id} and purchased = false").last if current_user
-    @tracks = SingleTrack.where(id: @template_collection.tracks).reorder(created_at: :desc).page params[:page]
+    @collection = pack_builder_user&.collections&.where(purchased: false)&.last
+    @search = params[:search].presence if params[:search].is_a?(String)
+    @dropdown = params[:dropdown].presence if params[:dropdown].is_a?(String)
+    @includes_ai = params[:includes_ai] if %w[true false].include?(params[:includes_ai])
+    @asset_type = params[:asset_type] if SingleTrack.asset_types.key?(params[:asset_type])
+
+    @icons = CategoryIcons.all
+
+    @categories = SfxPack.categories
+    @categories.unshift('All')
+
+    # tracks = SingleTrack.where(id: @template_collection.tracks)
+    # tracks = tracks.where(category: @dropdown.downcase) if @dropdown.present? && @dropdown.downcase != "all"
+    # tracks = tracks.search_single_tracks(@search) if @search.present?
+    # tracks = tracks.where(includes_ai: @includes_ai == "true") if @includes_ai.present?
+    # tracks = tracks.where(asset_type: @asset_type) if @asset_type.present?
+
+    # tracks = tracks.order('RANDOM()')
+    @sfx_tracks = SingleTrack.where(id: @template_collection.tracks).reorder(:title).page(params[:page]).per(20)
+    @total_sounds = @sfx_tracks.count
   end
 
   def add_template_to_cart
     convert_template_to_collection(params[:template_id])
-    redirect_to cart_path
+    if params[:source] == 'template'
+      redirect_to collection_template_path(params[:template_id])
+    else
+      redirect_to cart_path
+    end
+  end
+
+  def remove_template_from_cart
+    collection = Collection.where(user_id: current_user.id, purchased: false).last
+    tracks = TemplateCollection.find(params[:template_id])&.tracks
+    collection.tracks -= tracks
+    collection.total_points = points(collection.tracks)
+    collection.price_cents = collection_categories(collection.total_points)
+    collection.save
+    if collection.tracks.empty?
+      collection.destroy
+    end
+    if current_user.cart&.collections.empty? && current_user.cart&.items.empty? && current_user.cart&.single_tracks.empty?
+      current_user.cart.destroy
+    end
+    redirect_to collection_template_path(params[:template_id])
   end
 
   private

@@ -20,7 +20,7 @@
       </div>
     </div>
     <div id="add-button" class="add-button-desktop">
-      <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: collection.id), id: 'btn-cart-show' %>
+      <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: collection.id), id: 'btn-cart-show', data: { turbo_prefetch: false } %>
     </div>
     <div class="d-flex justify-content-end">
       <i class="fas fa-angle-up" data-action="click->unwrap-cart#templateWrap" data-id="<%=collection.id%>" id="collection-arrow"></i>
@@ -114,7 +114,7 @@
       </div>
     </div>
     <div id="add-button" class="add-button-desktop">
-      <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: collection.id), id: 'btn-cart-show' %>
+      <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: collection.id), id: 'btn-cart-show', data: { turbo_prefetch: false } %>
     </div>
     <div class="d-flex justify-content-end">
       <!-- ATTENTION: the action bellow needs redesigning. it always opens the first collection template-->
