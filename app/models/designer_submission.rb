@@ -3,7 +3,8 @@ class DesignerSubmission < ApplicationRecord
   has_many :submission_links, dependent: :destroy
   belongs_to :user, optional: true
 
-  validates :first_name, :last_name, :email, presence: true
+  validates :first_name, :last_name, presence: true, length: { maximum: 20 }
+  validates :email, presence: true
   validate :links_count
   validate :completed_submission_exists
 

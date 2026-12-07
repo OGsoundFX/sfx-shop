@@ -7,8 +7,8 @@
 <% end %>
 <%= simple_form_for designer_submission, data: {designer_submission_form_target: "mainForm"} do |f| %>
   <%= f.input :email %>
-  <%= f.input :first_name %>
-  <%= f.input :last_name %>
+  <%= f.input :first_name, placeholder: "Max 20 chars." %>
+  <%= f.input :last_name, placeholder: "Max 20 chars." %>
   <%= f.input :location %>
   <div class="d-flex my-3">
     <%= f.input :individual_tracks, label: "Check this box if you are interested in selling your tracks individually, and available for collections" %>
