@@ -57,6 +57,11 @@ class CollectionsController < ApplicationController
     collection = user.collections.where(purchased: false).find(params[:collection_id])
     track = SingleTrack.find(params[:track_id])
     collection_track_ids = (collection.tracks || []).map(&:to_i) - [track.id]
+    if collection_track_ids.empty? && user.cart&.items.empty? && user.cart&.sinlge_tracks.empty?
+      collection.destroy
+      user.cart.destroy
+      redirect_to pack_builder_path and return
+    end
     update_builder_collection(collection, collection_track_ids, track)
   end
 
@@ -310,6 +315,9 @@ class CollectionsController < ApplicationController
     collection.save
     if collection.tracks.empty?
       collection.destroy
+    end
+    if current_user.cart&.collections.empty? && current_user.cart&.items.empty? && current_user.cart&.single_tracks.empty?
+      current_user.cart.destroy
     end
     redirect_to collection_template_path(params[:template_id])
   end
