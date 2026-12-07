@@ -23,11 +23,9 @@
           </div>
           <div>
             <div class="card-body-pack-info">
-              <div class="d-flex justify-content-center">
-                <div class="tooltip-title">
-                  <h5 class="card-title fw-bold mb-1 truncate-title"><%= pack.title %></h5>
-                  <span class="tooltiptext-title"><%= pack.title %></span>
-                </div>
+              <div class="d-flex justify-content-between">
+                <h5 class="card-title fw-bold mb-1"><%= pack.title %></h5>
+                <em id="in-collection">(in your collection)</em>
               </div>
               <% size = pack.size_mb > 1000 ? "#{(pack.size_mb / 1000.to_f).ceil(1)} GB" : "#{pack.size_mb} MB" %>
               <p class="card-text text-muted" style="font-size: 0.9rem"><%= size %> • <%= pack.number_of_tracks %> Sounds</p>
@@ -36,12 +34,13 @@
 
           <div class="border-top pt-2 card-body-pack-price d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-end">
-              <strong class="fw-semibold mb-0" style="font-size: 1.4rem"><%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %></strong>
-              <% if "$" != session[:currency] %>
-                <em style="font-size: 0.8rem; margin-bottom: 4px; margin-left: 4px">(<%= humanized_money(pack.price, symbol: "$") %>)</em>
-              <% end %>
+              <strong class="fw-semibold mb-0" style="font-size: 1.4rem"><%= humanized_money(pack.price, symbol: session[:currency]) %></strong>
             </div>
-            <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: pack.id), class: "btn btn-teal btn-sm text-white add-to-cart-hover"  %>
+            <% if user_signed_in? && current_user.collections.where(purchased: false).last.tracks.intersect?(pack.tracks) %>
+              <%= link_to 'Continue Building', add_template_to_cart_path(template_id: pack.id), class: "btn btn-teal btn-sm text-white add-to-cart-hover"  %>
+            <% else %>
+              <%= link_to 'Add to Cart', add_template_to_cart_path(template_id: pack.id), class: "btn btn-teal btn-sm text-white add-to-cart-hover"  %>
+            <% end %>
           </div>
         </div>
       </div>
