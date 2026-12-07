@@ -40,7 +40,7 @@
               <em style="font-size: 0.8rem; margin-bottom: 4px; margin-left: 4px">(<%= humanized_money(custom_collection.price, symbol: "$") %>)</em>
             <% end %>
           </div>
-          <%= link_to 'Continue building', list_path, class: "btn btn-teal btn-sm text-white add-to-cart-hover bg-color-pink", style: "margin-left: 8px"  %>
+          <%= link_to 'Continue building', pack_builder_path, class: "btn btn-teal btn-sm text-white add-to-cart-hover bg-color-pink", style: "margin-left: 8px"  %>
         <% else %>
           <div class="d-flex align-items-end">
             <strong class="fw-semibold mb-0" style="font-size: 1.4rem"><%= humanized_money(5 * conversion_rate, symbol: session[:currency]) %></strong>
@@ -48,7 +48,7 @@
               <em style="font-size: 0.8rem; margin-bottom: 4px; margin-left: 4px">(<%= humanized_money(5, symbol: "$") %>)</em>
             <% end %>
           </div>
-          <%= link_to 'Start building', list_path, class: "btn btn-teal btn-sm text-white add-to-cart-hover bg-color-pink", style: "margin-left: 8px"  %>
+          <%= link_to 'Start building', pack_builder_path, class: "btn btn-teal btn-sm text-white add-to-cart-hover bg-color-pink", style: "margin-left: 8px"  %>
         <% end %>
     </div>
   </div>

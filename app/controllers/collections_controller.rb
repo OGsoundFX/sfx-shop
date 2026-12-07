@@ -248,7 +248,7 @@ class CollectionsController < ApplicationController
     collection = Collection.find(params[:template][:collection])
     title = params[:template][:title]
     categories = params[:template][:categories].split(", " || "")
-    template = TemplateCollection.new(title: title, total_points: collection.total_points, price: collection.price, tracks: collection.tracks, categories: categories)
+    template = TemplateCollection.new(title: title, total_points: collection.total_points, price: collection.price, tracks: collection.tracks, categories: categories, image: params[:template][:image])
     if template.save
       redirect_to cart_path
     else

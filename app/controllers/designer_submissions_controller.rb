@@ -16,7 +16,16 @@ class DesignerSubmissionsController < ApplicationController
       DesignerMailer.submission_received(@designer_submission).deliver_later
       redirect_to designer_submission_url(access_token: @designer_submission.access_token), notice: "Information successfully submitted"
     else
-      render :new, status: :unprocessable_entity
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update(
+            "designer_submission_form",
+            partial: "designer_submissions/submission_form",
+            locals: { designer_submission: @designer_submission }
+          ), status: :unprocessable_entity
+        end
+        format.html { render :new, status: :unprocessable_entity }
+      end
     end
   end
 
