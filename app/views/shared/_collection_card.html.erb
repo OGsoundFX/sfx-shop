@@ -7,6 +7,8 @@
   <% custom_collection =  Collection.where(user: current_user).where(purchased: false).last %>
 <% end %>
 
+<% collection_tracks = current_user.collections&.where(purchased: false)&.last&.tracks if user_signed_in? %>
+
 <div class="row">
   <%= render 'shared/create_card', custom_collection: custom_collection, conversion_rate: conversion_rate %>
 
@@ -14,13 +16,21 @@
     <% unless pack.title == 'Single Tracks' %>
       <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
         <div class="pack_specifics">
-          <div id="wrapper">
-            <%= link_to collection_template_path(pack) do %>
-              <% if pack.image.attached? %>
-                <div class="pack_pic_wrapper"><%= image_tag pack.image, class: 'pack_pic' %></div>
-              <% end %>
+          <%= link_to collection_template_path(pack),
+                      class: 'template-card-image-link',
+                      aria: { label: "See all tracks in #{pack.title}" } do %>
+            <% if pack.image.attached? %>
+              <div class="template-card-image">
+                <%= image_tag pack.image, class: 'pack_pic', alt: "#{pack.title} cover" %>
+                <span class="template-card-image-overlay" aria-hidden="true">
+                  <span class="template-card-image-cta">
+                    <i class="fas fa-eye"></i>
+                    <span>See all tracks</span>
+                  </span>
+                </span>
+              </div>
             <% end %>
-          </div>
+          <% end %>
           <div>
             <div class="card-body-pack-info">
               <h5 class="card-title fw-bold mb-1"><%= pack.title %></h5>
@@ -33,8 +43,8 @@
             <div class="d-flex align-items-end">
               <strong class="fw-semibold mb-0" style="font-size: 1.4rem"><%= humanized_money(pack.price, symbol: session[:currency]) %></strong>
             </div>
-            <% if user_signed_in? && current_user.collections&.where(purchased: false)&.last&.tracks&.intersect?(pack.tracks) %>
-              <%= link_to 'Already added to builder', add_template_to_cart_path(template_id: pack.id), class: "btn btn-teal btn-sm text-white add-to-cart-hover", data: { turbo_prefetch: false }  %>
+            <% if user_signed_in? && pack.tracks.all? { collection_tracks.include?(it) } %>
+              <%= link_to 'Already added to builder', add_template_to_cart_path(template_id: pack.id, source: 'template'), class: "btn btn-teal btn-sm text-white add-to-cart-hover", data: { turbo_prefetch: false }  %>
             <% else %>
               <%= link_to 'Add to builder', add_template_to_cart_path(template_id: pack.id, source: 'template'), class: "btn btn-teal btn-sm text-white add-to-cart-hover", data: { turbo_prefetch: false }  %>
             <% end %>
