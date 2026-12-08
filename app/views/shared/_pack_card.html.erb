@@ -90,8 +90,8 @@
                   <% if user_signed_in? && pack.sound_designer == current_user.sound_designer %>
                     <%= link_to "Dashboard", designer_listings_path, class: "btn btn-secondary text-white btn-sm ml-2" %>
                   <% else %>
-                    <% if pack.sku.include?("FS") %>
-                      <%= button_to "Download", pack.product_link, method: :get, class: "btn text-white btn-sm ml-2 btn-secondary free-add-to-cart-hover" %>
+                    <% if pack.sku[2,2] == "FS" %>
+                      <%= submit_tag "Download", class: "btn text-white btn-sm ml-2 btn-secondary free-add-to-cart-hover" %>
                     <% else %>
                       <%= submit_tag 'Add to Cart', class: "btn btn-teal btn-sm text-white add-to-cart-hover" %>
                     <% end %>
