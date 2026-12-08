@@ -26,6 +26,88 @@
   font-size: 14px;
 }
 
+.template-card-image-link {
+  display: block;
+  border-radius: 8px 8px 0 0;
+  text-decoration: none;
+}
+
+.template-card-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.template-card-image .pack_pic {
+  display: block;
+  transition: transform 250ms ease;
+}
+
+.template-card-image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(10, 13, 18, 0.18), rgba(10, 13, 18, 0.68));
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.template-card-image-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: rgba(15, 18, 23, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  transform: translateY(6px);
+  transition: transform 200ms ease;
+}
+
+.template-card-image-link:hover .template-card-image-overlay,
+.template-card-image-link:focus-visible .template-card-image-overlay {
+  opacity: 1;
+}
+
+.template-card-image-link:hover .pack_pic,
+.template-card-image-link:focus-visible .pack_pic {
+  transform: scale(1.04);
+}
+
+.template-card-image-link:hover .template-card-image-cta,
+.template-card-image-link:focus-visible .template-card-image-cta {
+  transform: translateY(0);
+}
+
+.template-card-image-link:focus-visible {
+  outline: 2px solid $blue-light;
+  outline-offset: 3px;
+}
+
+@media (hover: none) {
+  .template-card-image-overlay {
+    opacity: 1;
+  }
+
+  .template-card-image-cta {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-card-image .pack_pic,
+  .template-card-image-overlay,
+  .template-card-image-cta {
+    transition: none;
+  }
+}
+
 #wrapper:hover .collection-pop-up {
   visibility: visible;
 }
