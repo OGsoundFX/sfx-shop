@@ -19,6 +19,7 @@ class SfxPacksController < ApplicationController
     @categories = SfxPack.categories
     @designers = SoundDesigner.all
     @current_sales = Sale.where("end_date > ?", Date.current)
+    @has_current_sales = @current_sales.exists?
 
     packs = SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob)
 
@@ -42,7 +43,7 @@ class SfxPacksController < ApplicationController
       packs = packs.where(asset_type: @asset_type)
     end
 
-    @on_sale = params[:on_sale] == "1"
+    @on_sale = params[:on_sale] == "1" && @has_current_sales
     @free = params[:free] == "1" && !@on_sale
 
     if @on_sale

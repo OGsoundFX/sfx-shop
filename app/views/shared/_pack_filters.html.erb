@@ -14,7 +14,7 @@
   <%= link_to "Free",
               sfx_packs_path(request.query_parameters.except("page", "on_sale").merge(free: @free ? nil : "1")),
               class: "sfx-pack-filter-pill #{"is-selected" if @free}" %>
-  <% if @current_sales %>    
+  <% if @has_current_sales %>
     <%= link_to "On Sale",
                 sfx_packs_path(request.query_parameters.except("page", "free").merge(on_sale: @on_sale ? nil : "1")),
                 class: "sfx-pack-filter-pill #{"is-selected" if @on_sale}" %>

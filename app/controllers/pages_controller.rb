@@ -3,6 +3,8 @@ class PagesController < ApplicationController
     @categories = SfxPack.categories
     @designers = SoundDesigner.all
     @current_sales = Sale.where("end_date > ?", Date.current)
+    @has_current_sales = @current_sales.exists?
+    @on_sale = @has_current_sales
     # includes makes sure that the sound_designer from separate table and attachment are loaded in the request
     # rather then each attachment and sound_designere loaded separatly on html display (in iteration)
     # sorted by display_order
@@ -10,7 +12,7 @@ class PagesController < ApplicationController
     # random display
     # @sfx_packs = SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob).shuffle
 
-    if @current_sales.count > 0
+    if @has_current_sales
       pack_list = @current_sales.map { |sale| sale.packs }.flatten.uniq
       @sfx_packs = Kaminari.paginate_array(SfxPack.where(status: "live", id: pack_list).includes(:sound_designer).includes(photos_attachments: :blob).sort_by(&:display_order)).page(params[:page]).per(20)
     else
@@ -28,7 +30,7 @@ class PagesController < ApplicationController
       end
     end
 
-    if @current_sales.count > 0
+    if @has_current_sales
       @sale_title = @current_sales.order("percentage desc").first.title
       @sale_percentage = @current_sales.order("percentage desc").first.percentage
     end
