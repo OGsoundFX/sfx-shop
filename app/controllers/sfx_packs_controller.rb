@@ -18,6 +18,7 @@ class SfxPacksController < ApplicationController
   def index
     @categories = SfxPack.categories
     @designers = SoundDesigner.all
+    @current_sales = Sale.where("end_date > ?", Date.current)
 
     packs = SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob)
 
@@ -41,8 +42,17 @@ class SfxPacksController < ApplicationController
       packs = packs.where(asset_type: @asset_type)
     end
 
-    @free = params[:free] == "1"
-    packs = packs.where(price_cents: 0) if @free
+    @on_sale = params[:on_sale] == "1"
+    @free = params[:free] == "1" && !@on_sale
+
+    if @on_sale
+      current_sales = Sale.where("end_date > ?", Date.current)
+      packs = packs.select do |pack|
+        current_sales.any? { |sale| sale.packs.include?(pack.id) }
+      end
+    elsif @free
+      packs = packs.where(status: "live", price_cents: 0)
+    end
 
     @sfx_packs = Kaminari.paginate_array(packs.sort_by(&:display_order)).page(params[:page]).per(20)
 

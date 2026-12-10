@@ -2,29 +2,35 @@ class PagesController < ApplicationController
   def home
     @categories = SfxPack.categories
     @designers = SoundDesigner.all
+    @current_sales = Sale.where("end_date > ?", Date.current)
     # includes makes sure that the sound_designer from separate table and attachment are loaded in the request
     # rather then each attachment and sound_designere loaded separatly on html display (in iteration)
     # sorted by display_order
     # @sfx_packs = SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob).sort_by(&:display_order)
     # random display
     # @sfx_packs = SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob).shuffle
-    @sfx_packs = Kaminari.paginate_array(SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob).sort_by(&:display_order)).page(params[:page]).per(20)
+
+    if @current_sales.count > 0
+      pack_list = @current_sales.map { |sale| sale.packs }.flatten.uniq
+      @sfx_packs = Kaminari.paginate_array(SfxPack.where(status: "live", id: pack_list).includes(:sound_designer).includes(photos_attachments: :blob).sort_by(&:display_order)).page(params[:page]).per(20)
+    else
+      @sfx_packs = Kaminari.paginate_array(SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob).sort_by(&:display_order)).page(params[:page]).per(20)
+    end
 
     if Date.today < Annoucement.last.end_date && Date.today >= Annoucement.last.start_date
       @announcement = Annoucement.last
     end
 
-    current_sales = Sale.where("end_date > ?", Date.current)
     @current_sales_list = {}
-    current_sales.each do |sale|
+    @current_sales.each do |sale|
       sale.packs.each do |pack_id|
         @current_sales_list[pack_id] = sale.percentage
       end
     end
 
-    if current_sales.count > 0
-      @sale_title = current_sales.order("percentage desc").first.title
-      @sale_percentage = current_sales.order("percentage desc").first.percentage
+    if @current_sales.count > 0
+      @sale_title = @current_sales.order("percentage desc").first.title
+      @sale_percentage = @current_sales.order("percentage desc").first.percentage
     end
 
     if current_user
