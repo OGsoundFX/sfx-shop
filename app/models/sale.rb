@@ -1,4 +1,5 @@
 class Sale < ApplicationRecord
+  attr_accessor :designers
 
   validates :percentage, numericality: {
     only_integer: true,

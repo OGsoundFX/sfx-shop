@@ -27,6 +27,10 @@
       </div>
 
       <div class="mb-3">
+        <%= f.input :designers, label: 'Designers', collection: @designers, input_html: { multiple: true, class: 'form-select bg-dark text-light' }, label_html: { class: 'form-label text-light' } %>
+      </div>
+
+      <div class="mb-3">
         <%= f.input :banner, as: :file, label: 'Banner', input_html: { class: 'form-control bg-dark text-light' }, label_html: { class: 'form-label text-light' } %>
       </div>
 
