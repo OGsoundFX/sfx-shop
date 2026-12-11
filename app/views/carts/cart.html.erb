@@ -15,7 +15,7 @@
       <% else %>
         <div class="pannel-grid" data-controller="unwrap-cart">
           <div class="cart-pannel">
-            <% if Sale.where("end_date > ?", Date.current).count > 0 %>
+            <% if Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current).count > 0 %>
               <%= render "shared/cart_sale" %>
             <% else %>
               <%= render "shared/cart_no_sale" %>

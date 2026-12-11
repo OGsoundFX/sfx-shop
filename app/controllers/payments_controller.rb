@@ -9,8 +9,8 @@ class PaymentsController < ApplicationController
     else
       items = @order.packs
     end
-    
-    current_sales = Sale.where("end_date > ?", Date.current)
+
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @current_sales_list = {}
     items.each do |item|
       current_sales.each do |sale|

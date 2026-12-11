@@ -15,7 +15,7 @@ class SoundDesignersController < ApplicationController
     end
 
     # sales
-    current_sales = Sale.where("end_date > ?", Date.current)
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @current_sales_list = {}
     current_sales.each do |sale|
       sale.packs.each do |pack_id|

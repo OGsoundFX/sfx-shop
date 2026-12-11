@@ -7,7 +7,7 @@ class SfxPacksController < ApplicationController
     @designer = @pack.sound_designer
     @designer_name = @designer.artist_name
     @average_rating = (@pack.reviews.sum { |review| review.rating } / @pack.reviews.count.to_f).ceil(1) if @pack.reviews.present?
-    current_sales = Sale.where("end_date > ?", Date.current)
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     current_sales.each do |sale|
       sale.packs.each do |pack_id|
         @discount = sale.percentage if @pack.id == pack_id
@@ -18,7 +18,7 @@ class SfxPacksController < ApplicationController
   def index
     @categories = SfxPack.categories
     @designers = SoundDesigner.all
-    @current_sales = Sale.where("end_date > ?", Date.current)
+    @current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @has_current_sales = @current_sales.exists?
 
     packs = SfxPack.where(status: "live").includes(:sound_designer).includes(photos_attachments: :blob)
@@ -47,7 +47,7 @@ class SfxPacksController < ApplicationController
     @free = params[:free] == "1" && !@on_sale
 
     if @on_sale
-      current_sales = Sale.where("end_date > ?", Date.current)
+      current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
       packs = packs.select do |pack|
         current_sales.any? { |sale| sale.packs.include?(pack.id) }
       end
@@ -63,7 +63,7 @@ class SfxPacksController < ApplicationController
     end
 
     # sales
-    current_sales = Sale.where("end_date > ?", Date.current)
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @current_sales_list = {}
     current_sales.each do |sale|
       sale.packs.each do |pack_id|

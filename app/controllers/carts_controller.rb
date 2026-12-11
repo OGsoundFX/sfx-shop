@@ -80,7 +80,7 @@ class CartsController < ApplicationController
     # Set a few variables
     @number_of_items = @current_collections.count
     @items = Cart.where(user_id: current_user.id).first
-    current_sales = Sale.where("end_date > ?", Date.current)
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @current_sales_list = {}
 
     # listing all packs to sort them by price to display them and apply discount to 2nd and other packs
