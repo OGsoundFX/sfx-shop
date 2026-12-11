@@ -23,7 +23,7 @@ class SalesController < ApplicationController
       SfxPack.all.each do |pack|
         pack_array << pack.id unless pack.price_cents == 0
       end
-    else
+    elsif pack_params.present?
       pack_params.each do |pack|
         pack_array << SfxPack.where(title: pack).first.id if pack != ""
       end
@@ -33,13 +33,13 @@ class SalesController < ApplicationController
       SoundDesigner.all.each do |designer|
         pack_array << designer.sfx_packs.pluck(:id) unless designer.sfx_packs.empty?
       end
-    else
+    elsif designer_params.present?
       designer_params.each do |designer|
         pack_array << SoundDesigner.where(artist_name: designer).first.sfx_packs.pluck(:id) if designer != ""
       end
     end
 
-    pack_array.flatten!.uniq!
+    pack_array.flatten!&.uniq!
     @sale.packs = pack_array
     unless @sale.save
       redirect_to new_sale_path, alert: @sale.errors.full_messages.to_sentence
