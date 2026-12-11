@@ -213,7 +213,8 @@ class AdministratorController < ApplicationController
 
   def sales
     @all_sales = Sale.all
-    @current_sales = Sale.where("end_date > ?", Date.current)
+    # !needs adjustment: separate current sales from futur sales
+    @current_sales = Sale.where("end_date >= ?", Date.current)
     @previous_sales = Sale.where("end_date <= ?", Date.current).order(end_date: :desc)
     @sale = Sale.last
   end

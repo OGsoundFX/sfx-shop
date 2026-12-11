@@ -7,7 +7,7 @@ class OrdersController < ApplicationController
 
     if current_user
 
-      current_sales = Sale.where("end_date > ?", Date.current)
+      current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
       current_sales.each do |sale|
         sale.packs.each do |pack_id|
           @discount = sale.percentage if sfx_pack.id == pack_id
@@ -95,7 +95,7 @@ class OrdersController < ApplicationController
     ordered_list.sort_by!(&:price_cents).reverse!
     ordered_list.map! { it.id }
 
-    current_sales = Sale.where("end_date > ?", Date.current)
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     current_sales_list = {}
     current_sales.each do |sale|
       sale.packs.each do |pack_id|
@@ -248,7 +248,7 @@ class OrdersController < ApplicationController
         order.update!(checkout_session_id: session.id)
 
         # checking sales
-        current_sales = Sale.where("end_date > ?", Date.current)
+        current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
 
         # creating sold_item instances
         pack_line_items.each_with_index do |pack_line_item, index|
@@ -330,7 +330,7 @@ class OrdersController < ApplicationController
   private
 
   def sale_orders
-    current_sales = Sale.where("end_date > ?", Date.current)
+    current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @sale_orders = {}
 
 

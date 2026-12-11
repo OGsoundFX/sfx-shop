@@ -2,7 +2,7 @@ class PagesController < ApplicationController
   def home
     @categories = SfxPack.categories
     @designers = SoundDesigner.all
-    @current_sales = Sale.where("end_date > ?", Date.current)
+    @current_sales = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current)
     @has_current_sales = @current_sales.exists?
     @on_sale = @has_current_sales
     # includes makes sure that the sound_designer from separate table and attachment are loaded in the request
