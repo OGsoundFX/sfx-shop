@@ -45,6 +45,13 @@ aws_s3_pack_covers:
   region: <%= ENV["AWS_REGION"] %>
   bucket: <%= ENV["AWS_PACK_COVER_NAME"] %>
 
+aws_s3_sale_banner_images:
+  service: S3
+  access_key_id: <%= ENV['AWS_ACCESS_KEY_ID'] %>
+  secret_access_key: <%= ENV['AWS_SECRET_ACCESS_KEY'] %>
+  region: <%= ENV["AWS_REGION"] %>
+  bucket: <%= ENV["AWS_SALE_BANNER_IMAGE_NAME"] %>
+
 # Use rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
 # amazon:
 #   service: S3

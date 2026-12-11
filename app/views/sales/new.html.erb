@@ -1,5 +1,7 @@
 <div class="container padding-navbar content bg-dark text-light admin-min-height">
   <%= render "administrator/admin_menu" %>
+  <div>
+  </div>
   <h1 class="text-light">Create a Sale</h1>
 
   <%= simple_form_for @sale, html: { class: "text-light" } do |f| %>
@@ -23,7 +25,11 @@
       <%= f.input :packs, label: 'Packs', collection: @packs, input_html: { multiple: true, class: 'form-select bg-dark text-light' }, label_html: { class: 'form-label text-light' } %>
     </div>
 
-    <%= f.button :submit, class: "btn btn-secondary" %>
+    <div class="mb-3">
+      <%= f.input :banner, as: :file, label: 'Banner', input_html: { class: 'form-control bg-dark text-light' }, label_html: { class: 'form-label text-light' } %>
+    </div>
+
+    <%= f.button :submit, class: "btn btn-secondary mb-5" %>
   <% end %>
 </div>
 

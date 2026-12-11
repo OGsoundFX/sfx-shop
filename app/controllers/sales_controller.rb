@@ -42,7 +42,7 @@ class SalesController < ApplicationController
   private
 
   def sale_params
-    params.require(:sale).permit(:title, :percentage, :start_date, :end_date, :packs)
+    params.require(:sale).permit(:title, :percentage, :start_date, :end_date, :packs, :banner)
   end
 
   def pack_params
