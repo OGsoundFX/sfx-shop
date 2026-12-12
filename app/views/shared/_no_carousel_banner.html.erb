@@ -33,7 +33,7 @@
 
   <div class="home-banner">
     <% sale = Sale.where("start_date <= ? AND end_date >= ?", Date.today, Date.today).last %>
-    <% if sale && sale.banner.attached? %>
+    <% if sale && sale.banner.attached? && sale.banner.video? %>
       <video class="home-banner__video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
         <source src=<%= sale.banner.url %> type="video/mp4">
       </video>
