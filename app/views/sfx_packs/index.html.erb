@@ -1,7 +1,12 @@
-<div class="banner">
-  <h1 class="padding-navbar font-permanent-marker">Browse our SFX Packs!!!</h1>
-  <div style="height: 100px"></div>
-</div>
+<% sale = Sale.where("start_date <= ? AND end_date >= ?", Date.current, Date.current).last %>
+<% if sale %>
+  <%= render 'shared/no_carousel_banner' %>
+  <% else %>
+  <div class="banner">
+    <h1 class="padding-navbar font-permanent-marker">Browse our SFX Packs!!!</h1>
+    <div style="height: 100px"></div>
+  </div>
+<% end %>
 <div>
   <div id="body">
     <%= render "shared/left_pannel_mobile" %>
