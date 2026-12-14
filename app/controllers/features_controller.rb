@@ -19,6 +19,6 @@ class FeaturesController < ApplicationController
   private
 
   def feature_params
-    params.require(:feature).permit(:artist_name, :project_name, :demo_link, :description, :note_about_sfx, images: [])
+    params.require(:feature).permit(:artist_name, :project_name, :release_date, :demo_link, :description, :note_about_sfx, images: [])
   end
 end

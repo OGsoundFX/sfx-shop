@@ -7,6 +7,10 @@
 
   <%= f.input :artist_name %>
   <%= f.input :project_name %>
+  <%= f.input :release_date,
+              as: :string,
+              input_html: { data: { controller: "date-picker-feature" }, autocomplete: "off" } %>
+  <%= f.input :project_type, collection: Feature.project_types.keys.map { |type| [type.titleize, type] }, prompt: "Select a project type" %>
   <%= f.input :demo_link, label: "Demo link (SoundCloud or YouTube)" %>
 
   <div class="field mt-2" data-controller="rich-text">

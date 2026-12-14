@@ -7,4 +7,6 @@ class Feature < ApplicationRecord
     with: /\Ahttps?:\/\/(?:[\w-]+\.)*(?:soundcloud\.com|youtube\.com|youtu\.be)(\/[\w\-\.~:\/\?\#\[\]@!\$&'\(\)\*\+,;=]*)?\z/i,
     message: 'must be a valid SoundCloud or YouTube URL'
   }
+
+  enum project_type: {video_game: 0, film: 1, documentary: 2, podcast: 3, vlog: 4, other: 5}
 end
