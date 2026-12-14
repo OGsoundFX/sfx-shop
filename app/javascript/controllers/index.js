@@ -31,6 +31,9 @@ application.register("copy-token-to-clipboard", CopyTokenToClipboardController)
 import DatePickerDesignerSalesController from "./date_picker_designer_sales_controller"
 application.register("date-picker-designer-sales", DatePickerDesignerSalesController)
 
+import DatePickerFeatureController from "./date_picker_feature_controller"
+application.register("date-picker-feature", DatePickerFeatureController)
+
 import DeleteJobController from "./delete_job_controller"
 application.register("delete-job", DeleteJobController)
 

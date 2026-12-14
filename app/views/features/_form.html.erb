@@ -1,0 +1,32 @@
+<%= simple_form_for @feature, html: { multipart: true } do |f| %>
+  <% if @feature.errors.any? %>
+    <div class="alert alert-danger" role="alert">
+      <%= @feature.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <%= f.input :artist_name %>
+  <%= f.input :project_name %>
+  <%= f.input :release_date,
+              as: :string,
+              input_html: { data: { controller: "date-picker-feature" }, autocomplete: "off" } %>
+  <%= f.input :project_type, collection: Feature.project_types.keys.map { |type| [type.titleize, type] }, prompt: "Select a project type" %>
+  <%= f.input :demo_link, label: "Demo link (SoundCloud or YouTube)" %>
+
+  <div class="field mt-2" data-controller="rich-text">
+    <%= f.label :description %>
+    <%= f.rich_text_area :description %>
+  </div>
+
+  <%= f.input :note_about_sfx, label: "Note about the sound effects" %>
+
+  <div class="mt-3">
+    <%= f.label :images, "Attachments" %>
+    <%= f.file_field :images, multiple: true, class: "form-control", accept: "image/*" %>
+    <small><em>You can attach multiple images.</em></small>
+  </div>
+
+  <div class="text-center mt-4">
+    <%= f.submit "Submit Feature", class: "btn btn-dark w-100", style: "height: 40px; border-radius: 8px; font-size: 1rem" %>
+  </div>
+<% end %>
