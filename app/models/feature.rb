@@ -1,6 +1,6 @@
 class Feature < ApplicationRecord
   has_rich_text :description
-  has_many_attached :images, service: :aws_s3_feature_images, dependent: :destroy
+  has_many_attached :images, service: :aws_s3_feature_images, dependent: :purge_later
 
   validates :artist_name, :project_name, :demo_link, :description, :note_about_sfx, presence: true
   validates :demo_link, format: {
