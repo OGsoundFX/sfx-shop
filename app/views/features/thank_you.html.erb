@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101412">
+  <title>Feature submission received | BAMSFX</title>
+  <link rel="stylesheet" href="/error-pages.css">
+</head>
+
+<body>
+  <video class="error-background" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
+    <source src="https://bamsfx-general-content.s3.eu-central-1.amazonaws.com/1080_original_size.mp4" type="video/mp4">
+  </video>
+  <div class="error-backdrop" aria-hidden="true"></div>
+  <main class="error-page">
+    <section class="error-panel" aria-labelledby="thank-you-title">
+      <a class="brand" href="<%= root_path %>" aria-label="BAMSFX home">BAMSFX<span>.</span></a>
+      <p class="error-label"><span class="status-dot"></span> Submission received</p>
+      <p class="error-code" aria-hidden="true">✓</p>
+      <h1 id="thank-you-title">Thanks for sharing your feature.</h1>
+      <p class="error-message">Your submission has been received. We’ll review it and get back to you shortly.</p>
+      <div class="error-actions">
+        <a class="error-action" href="<%= root_path %>">Back to BAMSFX <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <p class="error-footer">Sound for every story.</p>
+  </main>
+</body>
+</html>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_28_140750) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_14_134558) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -160,6 +160,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_28_140750) do
     t.string "job_id"
     t.index ["collection_id"], name: "index_download_links_on_collection_id"
     t.index ["order_id"], name: "index_download_links_on_order_id"
+  end
+
+  create_table "features", force: :cascade do |t|
+    t.string "artist_name"
+    t.string "project_name"
+    t.date "release_date"
+    t.integer "project_type"
+    t.string "demo_link"
+    t.text "note_about_sfx"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "legal_entities", force: :cascade do |t|

@@ -140,6 +140,10 @@ Rails.application.routes.draw do
     resources :agreement_acceptances, only: :create
   end
 
+  # features
+  get "features/thank_you", to: "features#thank_you", as: :feature_thank_you
+  resources :features, only: [:new, :create, :index, :show]
+
   # google merchant dynamic feed route
   get "/feeds/google", to: "feeds#google"
 
