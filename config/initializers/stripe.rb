@@ -11,7 +11,10 @@ Rails.configuration.stripe = {
 }
 
 # Stripe.api_key = Rails.configuration.stripe[:secret_key]
-StripeEvent.signing_secret = Rails.configuration.stripe[:signing_secret]
+StripeEvent.signing_secret = [
+  Rails.configuration.stripe[:signing_secret],
+  Rails.configuration.stripe[:test_signing_secret]
+]
 
 StripeEvent.configure do |events|
   events.subscribe 'checkout.session.completed' do |event|
@@ -19,6 +22,9 @@ StripeEvent.configure do |events|
   end
   events.subscribe 'charge.succeeded' do |event|
       StripeChargeProcessingJob.perform_later(event.data.object.payment_intent)
+  end
+  events.subscribe 'payment_intent.succeeded' do |event|
+    StripeChargeProcessingJob.perform_later(event.data.object.id)
   end
 end
 
