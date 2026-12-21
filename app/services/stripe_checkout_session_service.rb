@@ -22,9 +22,6 @@ class StripeCheckoutSessionService
         payment_intent_id: session.payment_intent
       )
 
-      order.sold_items.each do |sold_item|
-        DesignerMailer.you_made_a_sale(sold_item).deliver_later
-      end
       StripeChargeProcessingJob.perform_later(session.payment_intent) if enqueue_charge_processing
     when 'charge.succeeded'
       charge = event.data.object

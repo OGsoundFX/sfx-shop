@@ -30,6 +30,8 @@ class StripeChargeProcessingService
 		raise "Balance transaction not available for charge #{charge.id}" unless balance_transaction
 
 		order.sold_items.each do |item|
+			should_notify = false
+
 			item.with_lock do
 				next if item.payout_processed_at.present?
 
@@ -51,7 +53,10 @@ class StripeChargeProcessingService
 
 				item.payout_processed_at = Time.current
 				item.save!
+				should_notify = true
 			end
+
+			DesignerMailer.you_made_a_sale(item).deliver_later if should_notify
 		end
 	end
 end
