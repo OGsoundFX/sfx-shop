@@ -20,8 +20,6 @@ class StripeChargeProcessingService
 		raise "Order not available for payment intent #{payment_intent_id}" unless order
 
 		order.sold_items.each do |item|
-			should_notify = false
-
 			item.with_lock do
 				next if item.payout_processed_at.present?
 
@@ -34,19 +32,16 @@ class StripeChargeProcessingService
 				payout_amount = PayoutCalculatorService.call(item.amount_cents, order.location)
 				if item.payout_currency != item.currency
 					exchange_rate = CurrencyRate.where(base: item.payout_currency.upcase).order(created_at: :desc).first.rate.to_f
-					item.payout_amount_cents = payout_amount / exchange_rate
+					item.payout_amount_cents = (payout_amount / exchange_rate).round
 					item.stripe_fees_cents = fees / exchange_rate
 				else
-					item.payout_amount_cents = payout_amount
+					item.payout_amount_cents = payout_amount.round
 					item.stripe_fees_cents = fees
 				end
 
 				item.payout_processed_at = Time.current
 				item.save!
-				should_notify = true
 			end
-
-			# DesignerMailer.you_made_a_sale(item).deliver_later if should_notify
 		end
 	end
 end
