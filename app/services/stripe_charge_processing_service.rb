@@ -4,6 +4,10 @@ class StripeChargeProcessingService
 	end
 
 	def call(payment_intent_id)
+		order = Order.find_by(payment_intent_id: payment_intent_id)
+		test_mode = order&.user&.admin?
+
+		Stripe.api_key = StripeClientService.new(test_mode: test_mode).api_key
 		charge = Stripe::Charge.list(payment_intent: payment_intent_id, limit: 1).data.first
 		raise "Charge not available for payment intent #{payment_intent_id}" unless charge
 
@@ -13,7 +17,6 @@ class StripeChargeProcessingService
 		balance_transaction ||= Stripe::BalanceTransaction.list(source: charge.id, limit: 1).data.first
 		raise "Balance transaction not available for charge #{charge.id}" unless balance_transaction
 
-		order = Order.find_by(payment_intent_id: payment_intent_id)
 		raise "Order not available for payment intent #{payment_intent_id}" unless order
 
 		order.sold_items.each do |item|
