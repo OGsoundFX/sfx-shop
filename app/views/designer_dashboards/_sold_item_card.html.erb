@@ -14,7 +14,7 @@
 
   <div class="sales-card-titles-price">
     <div class="ms-4">
-      <% if item.order.amount_paid_currency.downcase == item.payout_currency.downcase %>
+      <% if item&.order&.amount_paid_currency&.downcase == item&.payout_currency&.downcase %>
         <% vat_amount = PayoutCalculatorService.vat_amount(item.amount_cents, item.order.location) %>
         <div class="submission-date"><%= number_to_currency(item.amount_cents / 100.0, unit: "#{CurrencySymbolService.lookup(item.payout_currency)} ", separator: ",", precision: 2) %></div>
       <% else %>
