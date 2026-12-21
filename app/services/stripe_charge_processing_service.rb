@@ -5,19 +5,29 @@ class StripeChargeProcessingService
 
 	def call(payment_intent_id)
 		order = Order.find_by(payment_intent_id: payment_intent_id)
-		test_mode = order&.user&.admin?
+		raise "Order not available for payment intent #{payment_intent_id}" unless order
 
-		Stripe.api_key = StripeClientService.new(test_mode: test_mode).api_key
-		charge = Stripe::Charge.list(payment_intent: payment_intent_id, limit: 1).data.first
+		test_mode = Rails.env.production? && order.user.admin?
+		stripe_options = { api_key: StripeClientService.new(test_mode: test_mode).api_key }
+		charge = Stripe::Charge.list(
+			{ payment_intent: payment_intent_id, limit: 1 },
+			stripe_options
+		).data.first
 		raise "Charge not available for payment intent #{payment_intent_id}" unless charge
 
-		charge = Stripe::Charge.retrieve(id: charge.id, expand: ["balance_transaction"])
+		charge = Stripe::Charge.retrieve(
+			{ id: charge.id, expand: ["balance_transaction"] },
+			stripe_options
+		)
 		balance_transaction = charge.balance_transaction
-		balance_transaction = Stripe::BalanceTransaction.retrieve(balance_transaction) if balance_transaction.is_a?(String)
-		balance_transaction ||= Stripe::BalanceTransaction.list(source: charge.id, limit: 1).data.first
+		if balance_transaction.is_a?(String)
+			balance_transaction = Stripe::BalanceTransaction.retrieve(balance_transaction, stripe_options)
+		end
+		balance_transaction ||= Stripe::BalanceTransaction.list(
+			{ source: charge.id, limit: 1 },
+			stripe_options
+		).data.first
 		raise "Balance transaction not available for charge #{charge.id}" unless balance_transaction
-
-		raise "Order not available for payment intent #{payment_intent_id}" unless order
 
 		order.sold_items.each do |item|
 			item.with_lock do
