@@ -1,4 +1,3 @@
-<% vat_amount = PayoutCalculatorService.vat_amount(item.amount_cents, item.order.location) %>
 <div class="designer-dashboard__sales-grid">
   <div class="d-flex align-items-center">
     <div class="submission-card-date">
@@ -15,16 +14,18 @@
 
   <div class="sales-card-titles-price">
     <div class="ms-4">
-      <% if item.order.amount_paid_currency.downcase == item.sfx_pack.currency %>
-        <div class="submission-date"><%= number_to_currency(item.amount_cents / 100.0, unit: "#{CurrencySymbolService.lookup(item.sfx_pack.currency)} ", separator: ",", precision: 2) %></div>
+      <% if item.order.amount_paid_currency.downcase == item.payout_currency.downcase %>
+        <% vat_amount = PayoutCalculatorService.vat_amount(item.amount_cents, item.order.location) %>
+        <div class="submission-date"><%= number_to_currency(item.amount_cents / 100.0, unit: "#{CurrencySymbolService.lookup(item.payout_currency)} ", separator: ",", precision: 2) %></div>
       <% else %>
-        <% conversion_rate = CurrencyRate.where(target: item.order.amount_paid_currency).last.rate %>
-        <% converted_price = item.amount_cents / 100.0 %>
+        <% conversion_rate = CurrencyRate.where(target: @preferred_currency.upcase).last.rate %>
+        <% converted_price = item.amount_cents * conversion_rate %>
+        <% vat_amount = PayoutCalculatorService.vat_amount(converted_price, item.order.location) %>
         <div class="submission-date">
-          <%= number_to_currency(converted_price, unit: "#{CurrencySymbolService.lookup(item.order.amount_paid_currency.downcase)} ", separator: ",", precision: 2) %>
+          <%= number_to_currency(converted_price / 100.0, unit: "#{CurrencySymbolService.lookup(@preferred_currency)} ", separator: ",", precision: 2) %>
         </div>
       <% end %>
-      <em><small>VAT: <%= number_to_currency(vat_amount / 100, unit: "#{CurrencySymbolService.lookup(item.order.amount_paid_currency.downcase)} ", separator: ",", precision: 2) %></small></em>
+      <em><small>VAT: <%= number_to_currency(vat_amount / 100, unit: "#{CurrencySymbolService.lookup(@preferred_currency)} ", separator: ",", precision: 2) %></small></em>
     </div>
     <div class="d-flex align-items-center">
       <div class="d-flex flex-column w-100 text-center">

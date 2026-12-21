@@ -1,5 +1,5 @@
 class DesignerDashboardsController < ApplicationController
-  before_action :unauthenticated_redirect, :new_designer, :check_legal_entity, :load_designer, :agreement_signed
+  before_action :unauthenticated_redirect, :new_designer, :check_legal_entity, :load_designer, :agreement_signed, :load_currency
   before_action :load_pack, only: [:update_pack_form, :remove_pack]
 
   def main
@@ -18,6 +18,7 @@ class DesignerDashboardsController < ApplicationController
   end
 
   def sales
+    display_currency = current_user.legal_entity.payment_infos.active.last.preferred_currency.upcase
     @sold_items = @designer.sold_items.where(status: 'pending').includes(:sfx_pack).joins(:order).where(order: {status: "paid"}).order(created_at: :desc)
     @past_sold_items = @designer.sold_items.where(status: 'paid').includes(:sfx_pack).joins(:order).where(order: {status: "paid"}).order(created_at: :desc)
     @payout_amount = @sold_items.sum { |payout| payout.payout_amount_cents if payout.status != "paid"} / 100.0
@@ -154,6 +155,10 @@ class DesignerDashboardsController < ApplicationController
         @paypal = @designer.user.legal_entity.payment_infos.last || @designer.user.legal_entity.payment_infos.new
       end
     end
+  end
+
+  def load_currency
+    @preferred_currency = @designer&.user&.legal_entity&.payment_infos&.active&.last&.preferred_currency
   end
 
   def unauthenticated_redirect
