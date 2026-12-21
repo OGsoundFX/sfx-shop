@@ -46,6 +46,10 @@ class DesignerMailer < ApplicationMailer
     @sold_item = sold_item
     @designer = sold_item.sound_designer
     @sfx_pack = sold_item.sfx_pack
-    mail(to: email, subject: "Congratulations, you've just made a sale!")
+    mail(
+      to: email,
+      bcc: 'olivier@bamsfx.com',
+      subject: "Congratulations, you've just made a sale!"
+    )
   end
 end

@@ -43,7 +43,7 @@ class StripeChargeProcessingService
 				should_notify = true
 			end
 
-			DesignerMailer.you_made_a_sale(item).deliver_later if should_notify
+			# DesignerMailer.you_made_a_sale(item).deliver_later if should_notify
 		end
 	end
 end

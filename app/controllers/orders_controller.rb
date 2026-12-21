@@ -268,11 +268,6 @@ class OrdersController < ApplicationController
             discount_type = 'sale'
             discount_percentage = order.sales.first[1].values.first if order.sales.first&.[](1)
             discount_name = order.sales.first[1].keys.first if order.sales.first&.[](1)
-          elsif index > 0
-            discount = true
-            discount_type = 'additional'
-            discount_percentage = 20
-            discount_name = "Multiple Purchase"
           else
             discount = false
             discount_type = 'no_discount'
