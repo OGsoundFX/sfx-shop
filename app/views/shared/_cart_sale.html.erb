@@ -34,17 +34,17 @@
               <div class="d-flex">
                 <div>
                   <% if @current_sales_list[pack.id] %>
-                    <h3><strong class="price-color"><%= humanized_money((pack.price * conversion_rate) * ((100 - @current_sales_list[pack.id]) / 100.to_f), symbol: session[:currency]) %></strong></h3>
+                    <p><strong class="price-color"><%= humanized_money((pack.price * conversion_rate) * ((100 - @current_sales_list[pack.id]) / 100.to_f), symbol: session[:currency]) %></strong></p>
                   <% else %>
-                    <h3><strong class="price-color"><%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %></strong></h3>
+                    <p><strong class="price-color"><%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %></strong></p>
                   <% end %>
                 </div>
                 <% if @current_sales_list[pack.id] %>
-                  <div id="instead"><i>(instead of <%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %>) - <%= @current_sales_list[pack.id]%>% OFF</i></div>
+                  <small id="instead"><em>(instead of <%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %>) - <%= @current_sales_list[pack.id]%>% OFF</em></small>
                 <% end %>
               </div>
               <% if @current_sales_list[pack.id] %>
-                <div id="instead-mobile"><i>(inst. of <%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %>) - <%= @current_sales_list[pack.id]%>% OFF</i></div>
+                <div id="instead-mobile"><em>(inst. of <%= humanized_money(pack.price * conversion_rate, symbol: session[:currency]) %>) - <%= @current_sales_list[pack.id]%>% OFF</em></div>
                 <% end %>
             </div>
           </div>

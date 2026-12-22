@@ -19,7 +19,7 @@
       <div style="margin-bottom: 8px"><%= image_tag SfxPack.find(pack).photos[0], width: "50px" %></div>
     <% end %>
     <div class="d-flex flex-column justify-content-center pack-details">
-      <% if @current_sales_list != {} %>
+      <% if @current_sales_list != {} && @current_sales_list[pack] %>
         <p><span class="pack-name-price"><%= SfxPack.find(pack).title %></span> for <span class="pack-name-price"><%= humanized_money(((SfxPack.find(pack).price * conversion_rate) * (1 - (@current_sales_list[pack] / 100.to_f))), symbol: session[:currency]) %></span><span style="color: #ffa500; font-style: italic"> (instead of <%= humanized_money(SfxPack.find(pack).price * conversion_rate, symbol: session[:currency]) %>)</span></p>
         <% total_pack_price += ((SfxPack.find(pack).price * conversion_rate) * (1 - (@current_sales_list[pack] / 100.to_f))) %>
       <% else %>
