@@ -1,8 +1,5 @@
 class StripeCheckoutSessionService
   def call(event, enqueue_charge_processing: true, admin_orders_only: false)
-    # Rails.logger.info "=== STRIPE EVENT ==="
-    # Rails.logger.info JSON.pretty_generate(event.to_h)
-
     case event.type
     when 'checkout.session.completed'
       session = event.data.object

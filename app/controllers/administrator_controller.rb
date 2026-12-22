@@ -231,7 +231,7 @@ class AdministratorController < ApplicationController
     end / 100.0
 
     @due_payouts = @designers.map do |designer|
-      sold_items = designer.sold_items&.pending&.order(created_at: :desc)
+      sold_items = designer.sold_items&.pending&.order(created_at: :desc).where.not(amount_cents: 0)
       amount_due = sold_items.sum(:payout_amount_cents)
       # due date calculation
       if amount_due >= 50
