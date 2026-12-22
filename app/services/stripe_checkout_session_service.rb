@@ -1,5 +1,6 @@
 class StripeCheckoutSessionService
   def call(event, enqueue_charge_processing: true, admin_orders_only: false)
+    # ! unecessary case here since we only call this service for checkout.session.completed events (see stripe.rb initializer)
     case event.type
     when 'checkout.session.completed'
       session = event.data.object
