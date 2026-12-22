@@ -28,6 +28,22 @@
     width: 54px;
     height: auto;
   }
+
+  &:hover .project-showcase-new-sticker {
+    animation: project-showcase-vibrate 0.2s linear infinite;
+  }
+}
+
+@keyframes project-showcase-vibrate {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #project-showcase-info-card:hover .project-showcase-new-sticker {
+    animation: none;
+  }
 }
 
 #order-space-under-title {
