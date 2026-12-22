@@ -8,12 +8,26 @@
   border-radius: 8px;
 }
 
-#newsletter-info-card {
+#newsletter-info-card,
+#project-showcase-info-card {
   padding: 15px;
   background-color: $whitesmoke;
   border-radius: 3px;
   box-shadow: 3px 4px 5px rgba(0, 0, 0, 0.2);
   margin-bottom: 25px;
+}
+
+#project-showcase-info-card {
+  position: relative;
+
+  .project-showcase-new-sticker {
+    position: absolute;
+    top: -18px;
+    right: -12px;
+    z-index: 1;
+    width: 54px;
+    height: auto;
+  }
 }
 
 #order-space-under-title {
@@ -63,7 +77,8 @@
     text-align: left;
   }
 
-  #newsletter-info-card {
+  #newsletter-info-card,
+  #project-showcase-info-card {
     display: flex;
     align-items: flex-start;
     gap: 10px;
