@@ -7,6 +7,12 @@
     <main class="cart-builder-content dashboard-content">
       <h1 class="dashboard-title">Your dashboard</h1>
 
+      <section id="project-showcase-info-card">
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
+        <span> <%= link_to "Showcase your project", new_feature_path %> Tell us about the projects you are building with the sounds you purchased on BamSFX, and share them with the community!</span>
+        <%= image_tag asset_path("New_green_transp_small_2.png"), class: "project-showcase-new-sticker", alt: "New" %>
+      </section>
+
       <section id="newsletter-info-card">
         <% if @status == "subscribed" %>
           <i class="fas fa-info-circle" aria-hidden="true"></i>
