@@ -28,7 +28,7 @@ class ApplicationController < ActionController::Base
       # session[:location] = "DK"
     else
       location = Geocoder.search(request.remote_ip).first
-      country = location&.country_code
+      country = location&.country_code&.upcase
       eurozone_countries = %w[AT BE CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES]
       session[:currency] = eurozone_countries.include?(country) ? '€' : '$'
       session[:location] = country || "DE"
