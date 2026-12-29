@@ -41,6 +41,9 @@ jobs:
       - name: Install Node dependencies
         run: yarn install --frozen-lockfile
 
+      - name: Build JavaScript
+        run: yarn build
+
       - name: Build CSS
         run: yarn build:css
 
