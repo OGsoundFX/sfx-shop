@@ -7,7 +7,7 @@ class Sale < ApplicationRecord
     less_than_or_equal_to: 100
   }
 
-  has_one_attached :banner, service: :aws_s3_sale_banner_images
+  has_one_attached :banner, service: Rails.env.test? ? :test : :aws_s3_sale_banner_images
   before_destroy :purge_files
 
   def amount_earned

@@ -20,7 +20,7 @@ class SfxPack < ApplicationRecord
 
   # The banner is not used in the app. When decided to implement, please use AWS S3 for attachment
   # has_one_attached :banner
-  has_one_attached :sound_list
+  # has_one_attached :sound_list
   monetize :price_cents
   has_many :sold_items, dependent: :nullify
 
